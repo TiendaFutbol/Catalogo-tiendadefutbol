@@ -1,7 +1,6 @@
 package cl.tienda.ms.catalogo.controller;
 
 import cl.tienda.ms.catalogo.dto.*;
-import cl.tienda.ms.catalogo.model.*;
 import cl.tienda.ms.catalogo.service.OfertaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
