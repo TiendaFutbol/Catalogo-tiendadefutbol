@@ -49,6 +49,17 @@ public class ProductoService {
         repository.flush();
     }
 
+    // Si a un producto no le alcanza el stock, la transaccion se deshace y no se descuenta ninguno.
+    @Transactional
+    public void descontarStock(List<DescuentoStockRequest> descuentos) {
+        for (DescuentoStockRequest descuento : descuentos) {
+            if (repository.descontarStock(descuento.productoId(), descuento.cantidad()) == 0) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT,
+                        "Stock insuficiente para el producto " + descuento.productoId());
+            }
+        }
+    }
+
     public List<ProductoResponse> porCategoria(Long categoriaId) {
         return repository.findByCategoria_IdOrderByIdAsc(categoriaId).stream().map(this::toResponse).toList();
     }

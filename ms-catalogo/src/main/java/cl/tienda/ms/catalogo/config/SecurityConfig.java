@@ -34,6 +34,8 @@ public class SecurityConfig {
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/uploads/productos/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/productos/criticos").hasRole("ADMIN")
+                // ms-ventas: el controlador exige la cabecera X-Clave-Interna
+                .requestMatchers(HttpMethod.POST, "/api/productos/descontar-stock").permitAll()
                 .requestMatchers(HttpMethod.GET,
                     "/api/regiones", "/api/regiones/**",
                     "/api/comunas", "/api/comunas/**",
